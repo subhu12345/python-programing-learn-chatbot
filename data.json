@@ -1,0 +1,66 @@
+[
+  {
+    "topic": "Variables",
+    "description": "A variable is a named location in memory used to store a value that can change while a program runs. In Python you create one simply by assigning a value to a name, e.g. age = 21.",
+    "type": "Basic Concept",
+    "recycle_details": "Variables can be reused (recycled) throughout a program instead of retyping literal values. Reassigning a variable overwrites its old value, and the same variable name can be reused in a new scope (e.g. inside a different function).",
+    "recommendations": "Use clear, descriptive names (student_name, not sn). Follow snake_case naming. Avoid Python's reserved keywords.",
+    "suggestions": "Practice by storing your name, age, and favorite hobby in three variables, then print them in a single sentence using an f-string."
+  },
+  {
+    "topic": "Data Types",
+    "description": "Python's core built-in data types include int, float, str, bool, list, tuple, dict, and set. They determine what kind of value a variable holds and what operations can be performed on it.",
+    "type": "Basic Concept",
+    "recycle_details": "The same variable can be converted (recycled) between compatible types using functions like int(), str(), float(), and bool() — this is called type casting.",
+    "recommendations": "Use type() to check what type a value is when you're unsure. Choose the type that naturally fits the data (e.g. list for ordered collections, dict for key/value pairs).",
+    "suggestions": "Try converting the string '25' into an integer, adding 5 to it, then converting the result back into a string."
+  },
+  {
+    "topic": "Conditionals",
+    "description": "if, elif, and else statements let a program make decisions and run different code depending on whether a condition is True or False.",
+    "type": "Control Flow",
+    "recycle_details": "Conditional logic can be extracted into a reusable function so the same decision-making code doesn't have to be rewritten in multiple places.",
+    "recommendations": "Keep conditions simple and readable. Use elif instead of nested if statements where possible for clarity.",
+    "suggestions": "Write a program that takes a number and prints whether it is positive, negative, or zero."
+  },
+  {
+    "topic": "Loops",
+    "description": "for loops iterate over a sequence (like a list or range), while while loops repeat as long as a condition stays True. Loops let you repeat actions without duplicating code.",
+    "type": "Control Flow",
+    "recycle_details": "Loops are themselves a form of code recycling — instead of copy-pasting the same instruction many times, you write it once and let the loop reuse it for each iteration.",
+    "recommendations": "Prefer for loops when you know how many times to repeat; use while loops for conditions that depend on changing state. Avoid infinite loops by ensuring the condition eventually becomes False.",
+    "suggestions": "Use a for loop with range() to print the first 10 square numbers."
+  },
+  {
+    "topic": "Functions",
+    "description": "A function is a named, reusable block of code defined with def that performs a specific task and can accept inputs (parameters) and return outputs.",
+    "type": "Core Building Block",
+    "recycle_details": "Functions are the primary way to recycle code in Python: write logic once, then call the function as many times as needed instead of duplicating the same lines everywhere.",
+    "recommendations": "Give functions a single clear responsibility. Use descriptive names and docstrings. Return values instead of printing inside the function when possible, so the result can be reused elsewhere.",
+    "suggestions": "Write a function called is_even(number) that returns True or False, then test it on several numbers."
+  },
+  {
+    "topic": "Lists",
+    "description": "A list is an ordered, changeable collection of items, created with square brackets, e.g. fruits = ['apple', 'banana', 'cherry'].",
+    "type": "Data Structure",
+    "recycle_details": "Lists can be reused across a program by passing them into functions, looping over them multiple times, or copying them with list() or slicing instead of rebuilding them from scratch.",
+    "recommendations": "Use append() to add items and list comprehensions for concise transformations. Avoid modifying a list while iterating over it directly.",
+    "suggestions": "Create a list of five of your favorite movies, then write a loop that prints each one with its position number."
+  },
+  {
+    "topic": "Strings",
+    "description": "A string is a sequence of characters used to represent text, created with single, double, or triple quotes, e.g. 'Hello, World!'.",
+    "type": "Data Type",
+    "recycle_details": "String methods like .format() and f-strings let you reuse the same template string with different values plugged in, avoiding repeated string-building code.",
+    "recommendations": "Use f-strings (f'Hello {name}') for readable formatting. Remember strings are immutable — methods like .upper() return a new string rather than changing the original.",
+    "suggestions": "Ask the user for their name with input() and greet them using an f-string."
+  },
+  {
+    "topic": "Modules",
+    "description": "A module is a Python file containing reusable code (functions, classes, variables) that can be imported into other programs using the import keyword.",
+    "type": "Core Building Block",
+    "recycle_details": "Modules are the main mechanism for recycling code across entire projects — write a set of functions once in a .py file, then import and reuse them anywhere without rewriting the logic.",
+    "recommendations": "Use the standard library first (e.g. math, random, datetime) before writing your own module. Keep related functions grouped together in one module for easy reuse.",
+    "suggestions": "Create a file called helpers.py with a function add(a, b), then import and use it from a separate script."
+  }
+]

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyBuddy - Learn Python Programming</title>
+
+  <!-- Bootstrap CSS (only styling library used, no custom CSS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons for the chat icon -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-code-slash me-2"></i>PyBuddy
+      </a>
+      <span class="navbar-text text-white-50">Your Python Programming Companion for Beginners</span>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <div class="container py-5">
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+      <div class="container-fluid py-4">
+        <h1 class="display-5 fw-bold">Learn Python, one question at a time</h1>
+        <p class="col-md-8 fs-5">
+          PyBuddy is a memory-based chatbot built to help absolute beginners
+          learn Python programming. Ask about variables, loops, functions,
+          lists, strings, modules, and more — PyBuddy remembers your
+          conversation and gives tailored explanations, recommendations,
+          and practice suggestions.
+        </p>
+        <button class="btn btn-primary btn-lg" type="button" data-bs-toggle="offcanvas" data-bs-target="#chatWindow">
+          <i class="bi bi-chat-dots me-2"></i>Start Chatting
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== TOPIC CARDS ===================== -->
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-box-seam me-2"></i>Variables & Data Types</h5>
+            <p class="card-text">Learn how Python stores and reuses data.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-signpost-split me-2"></i>Conditionals & Loops</h5>
+            <p class="card-text">Control the flow and repeat actions efficiently.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-gear me-2"></i>Functions & Modules</h5>
+            <p class="card-text">Write reusable, recyclable blocks of code.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-list-ul me-2"></i>Lists & Strings</h5>
+            <p class="card-text">Work with collections and text like a pro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-4">
+    <small>PyBuddy &middot; Powered by Ollama (llama3.2:latest) &middot; Built with Flask + Bootstrap</small>
+  </footer>
+
+  <!-- ===================== FLOATING CHAT ICON (bottom-right) ===================== -->
+  <button
+    type="button"
+    class="btn btn-primary rounded-circle shadow position-fixed d-flex align-items-center justify-content-center"
+    style="width:64px;height:64px;bottom:24px;right:24px;z-index:1045;"
+    data-bs-toggle="offcanvas"
+    data-bs-target="#chatWindow"
+    aria-controls="chatWindow"
+    title="Chat with PyBuddy">
+    <i class="bi bi-chat-dots-fill fs-3"></i>
+  </button>
+
+  <!-- ===================== CHAT WINDOW (Bootstrap Offcanvas) ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="chatWindow" aria-labelledby="chatWindowLabel">
+    <div class="offcanvas-header bg-dark text-white">
+      <h5 class="offcanvas-title" id="chatWindowLabel">
+        <i class="bi bi-robot me-2"></i>PyBuddy - Python Tutor
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-0">
+
+      <!-- Messages area -->
+      <div id="chatMessages" class="flex-grow-1 overflow-auto p-3 bg-light">
+        <div class="alert alert-info" role="alert">
+          <i class="bi bi-info-circle me-2"></i>
+          Hi! I'm PyBuddy 🐍. Ask me anything about Python programming basics —
+          variables, loops, functions, lists, strings, and more!
+        </div>
+      </div>
+
+      <!-- Loading indicator -->
+      <div id="typingIndicator" class="px-3 pb-2 d-none">
+        <span class="spinner-border spinner-border-sm text-primary me-2"></span>
+        <small class="text-muted">PyBuddy is thinking...</small>
+      </div>
+
+      <!-- Input area -->
+      <div class="border-top p-3 bg-white">
+        <div class="input-group mb-2">
+          <input type="text" id="userInput" class="form-control" placeholder="Ask about variables, loops, functions..." autocomplete="off">
+          <button class="btn btn-primary" id="sendBtn" type="button">
+            <i class="bi bi-send"></i>
+          </button>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm w-100" id="clearBtn" type="button">
+          <i class="bi bi-trash me-1"></i>Clear Conversation
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS (handles offcanvas open/close automatically via data attributes) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--
+    Minimal JS below is ONLY used to talk to the Flask backend (/chat, /history, /clear).
+    All visual behavior (opening/closing the chat window, styling, layout) is handled
+    entirely by Bootstrap components and utility classes above.
+  -->
+  <script>
+    const chatMessages   = document.getElementById('chatMessages');
+    const userInput      = document.getElementById('userInput');
+    const sendBtn        = document.getElementById('sendBtn');
+    const clearBtn       = document.getElementById('clearBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    function appendMessage(role, text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'd-flex mb-2 ' + (role === 'user' ? 'justify-content-end' : 'justify-content-start');
+
+      const bubble = document.createElement('div');
+      bubble.className = 'p-2 rounded-3 shadow-sm ' +
+        (role === 'user' ? 'bg-primary text-white' : 'bg-white border');
+      bubble.style.maxWidth = '80%';
+      bubble.style.whiteSpace = 'pre-wrap';
+      bubble.textContent = text;
+
+      wrapper.appendChild(bubble);
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function loadHistory() {
+      try {
+        const res = await fetch('/history');
+        const data = await res.json();
+        (data.history || []).forEach(m => appendMessage(m.role, m.content));
+      } catch (e) {
+        console.error('Failed to load history', e);
+      }
+    }
+
+    async function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      appendMessage('user', message);
+      userInput.value = '';
+      typingIndicator.classList.remove('d-none');
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        appendMessage('assistant', data.reply || 'Sorry, something went wrong.');
+      } catch (e) {
+        appendMessage('assistant', '⚠️ Could not reach the server. Please try again.');
+      } finally {
+        typingIndicator.classList.add('d-none');
+        sendBtn.disabled = false;
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    clearBtn.addEventListener('click', async () => {
+      await fetch('/clear', { method: 'POST' });
+      chatMessages.innerHTML = `
+        <div class="alert alert-info" role="alert">
+          <i class="bi bi-info-circle me-2"></i>
+          Conversation cleared. Ask me anything about Python programming!
+        </div>`;
+    });
+
+    // Load previous conversation (memory) when the page loads
+    loadHistory();
+  </script>
+
+</body>
+</html>
